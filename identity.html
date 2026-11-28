@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IMAGINE CITY - Your Identity</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="identity-body">
+
+<main class="identity-page" id="identityPage">
+
+    <!-- HEADER -->
+    <header class="identity-header">
+
+        <div class="identity-progress">
+            <div class="identity-progress-fill"></div>
+        </div>
+
+        <div class="identity-sound">♫ ◉</div>
+
+    </header>
+
+
+    <!-- TITLE -->
+    <section class="identity-heading">
+
+        <p class="identity-label">THE LAST COLOR</p>
+
+        <h1>บัตรผ่านของคุณ</h1>
+
+        <p>
+            ยินดีต้อนรับสู่เมืองแห่งนี้
+            <br>
+            นี่คือบัตรประจำตัวของคุณ
+        </p>
+
+    </section>
+
+
+    <!-- ID CARD -->
+    <section class="identity-card" id="identityCard">
+
+        <!-- CARD HEADER -->
+        <div class="identity-card-top">
+
+            <div>
+                <p class="identity-card-label">IMAGINE CITY</p>
+                <h2>TRAVELER ID</h2>
+            </div>
+
+            <div class="identity-symbol">✦</div>
+
+        </div>
+
+
+        <!-- CARD CONTENT -->
+        <div class="identity-card-content">
+
+            <!-- NAME -->
+            <p class="identity-small-label">TRAVELER NAME</p>
+
+            <h2 id="displayName">-</h2>
+
+
+            <!-- INFORMATION -->
+            <div class="identity-info-grid">
+
+                <div class="identity-info">
+                    <p>AGE</p>
+                    <span id="displayAge">-</span>
+                </div>
+
+                <div class="identity-info">
+                    <p>FAVORITE</p>
+                    <span id="displayFavorite">-</span>
+                </div>
+
+                <div class="identity-info">
+                    <p>DISLIKE</p>
+                    <span id="displayDislike">-</span>
+                </div>
+
+                <div class="identity-info">
+                    <p>DESTINATION</p>
+                    <span id="displayPlace">-</span>
+                </div>
+
+                <div class="identity-info">
+                    <p>DREAM JOB</p>
+                    <span id="displayOccupation">-</span>
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITIES -->
+            <div class="identity-activity">
+
+                <p class="identity-small-label">
+                    YOUR ACTIVITIES
+                </p>
+
+                <div id="displayActivities" class="identity-tags">
+                    -
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+            <div class="identity-wish">
+
+                <p class="identity-small-label">
+                    MESSAGE TO YOURSELF
+                </p>
+
+                <p id="displayWish">-</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD FOOTER -->
+        <div class="identity-card-bottom">
+
+            <span>THE LAST COLOR</span>
+
+            <span>✧ IC ✧</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUTTONS -->
+    <section class="identity-buttons">
+
+        <button
+            class="identity-edit"
+            type="button"
+            onclick="goBack()"
+        >
+            ← แก้ไขข้อมูล
+        </button>
+
+
+        <button
+            class="identity-download"
+            type="button"
+            onclick="downloadCard()"
+        >
+            ดาวน์โหลดบัตร / PDF ↓
+        </button>
+
+
+        <button
+            class="identity-next"
+            type="button"
+            onclick="goNext()"
+        >
+            เดินทางต่อ →
+        </button>
+
+    </section>
+
+
+    <!-- STARS -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+
+    <!-- TRANSITION -->
+    <div
+        class="identity-transition"
+        id="identityTransition"
+    ></div>
+
+</main>
+
+
+<script>
+
+    /* ================================
+       LOAD DATA
+    ================================= */
+
+    let data = null;
+
+    try {
+
+        const savedData = localStorage.getItem("imaginePassData");
+
+        console.log("ข้อมูลที่อ่านได้:", savedData);
+
+        if (savedData !== null) {
+            data = JSON.parse(savedData);
+        }
+
+    } catch (error) {
+
+        console.error("อ่านข้อมูลผิดพลาด:", error);
+
+    }
+
+
+    /* ================================
+       DISPLAY DATA
+    ================================= */
+
+    if (data && data.name) {
+
+        document.getElementById("displayName").textContent =
+            data.name;
+
+        document.getElementById("displayAge").textContent =
+            data.age || "-";
+
+        document.getElementById("displayFavorite").textContent =
+            data.favorite || "-";
+
+        document.getElementById("displayDislike").textContent =
+            data.dislike || "-";
+
+        document.getElementById("displayPlace").textContent =
+            data.place || "-";
+
+        document.getElementById("displayOccupation").textContent =
+            data.occupation || "-";
+
+        document.getElementById("displayWish").textContent =
+            data.wish || "-";
+
+
+        // ACTIVITIES
+        const activityContainer =
+            document.getElementById("displayActivities");
+
+        activityContainer.innerHTML = "";
+
+        if (Array.isArray(data.activities) && data.activities.length > 0) {
+
+            data.activities.forEach(activity => {
+
+                const tag = document.createElement("span");
+
+                tag.className = "identity-tag";
+                tag.textContent = activity;
+
+                activityContainer.appendChild(tag);
+
+            });
+
+        } else {
+
+            activityContainer.textContent = "-";
+
+        }
+
+    } else {
+
+        // กรณีไม่พบข้อมูล
+        document.getElementById("displayName").textContent =
+            "ไม่พบข้อมูล";
+
+        document.getElementById("displayAge").textContent = "-";
+
+        document.getElementById("displayFavorite").textContent = "-";
+
+        document.getElementById("displayDislike").textContent = "-";
+
+        document.getElementById("displayPlace").textContent = "-";
+
+        document.getElementById("displayOccupation").textContent = "-";
+
+        document.getElementById("displayWish").textContent = "-";
+
+        document.getElementById("displayActivities").textContent =
+            "ไม่พบข้อมูลที่บันทึกไว้";
+
+        console.warn("ไม่มีข้อมูล imaginePassData");
+
+    }
+
+
+    /* ================================
+       BACK
+    ================================= */
+
+    function goBack() {
+        window.location.href = "pass.html";
+    }
+
+
+    /* ================================
+       DOWNLOAD
+    ================================= */
+
+    function downloadCard() {
+        window.print();
+    }
+
+
+    /* ================================
+       NEXT
+    ================================= */
+
+    let isTransitioning = false;
+
+    function goNext() {
+
+        if (isTransitioning) return;
+
+        isTransitioning = true;
+
+        const page = document.getElementById("identityPage");
+
+        const transition =
+            document.getElementById("identityTransition");
+
+        page.classList.add("identity-zoom");
+        transition.classList.add("identity-flash");
+
+        setTimeout(() => {
+            window.location.href = "district.html";
+        }, 1000);
+
+    }
+
+</script>
+
+
+<!-- CLICK EFFECT -->
+<script src="click-effect.js"></script>
+
+</body>
+</html>

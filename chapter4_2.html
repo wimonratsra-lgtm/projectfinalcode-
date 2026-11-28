@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+    <html lang="th">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>IMAGINE CITY - Chapter 4.2</title>
+                <link rel="stylesheet" href="styles.css">
+            </head>
+
+            <body class="chapter4-body">
+
+            <main class="game-page chapter4-page" id="chapter4_2Page">
+
+                <!-- HEADER (Progress & Sound) -->
+                <header class="question-header" style="margin-bottom: 25px;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                    <div class="sound-icons">♫ ◉</div>
+                </header>
+
+                <!-- CONTENT -->
+                <section class="chapter4-content">
+                    <p style="font-size: 16px; letter-spacing: 3px; color: #e9aaff; margin-bottom: 5px;">
+                        THE LAST COLOR
+                    </p>
+
+                    <h1>บทที่ 4.2 เพื่อนเห็นไม่ตรงกัน</h1>
+
+                    <p>
+                        กลางทางมีสองแยก ทีมเถียงกันว่าจะไปทางไหน
+                    </p>
+
+                    <h2>เธอทำอะไร ?</h2>
+                </section>
+
+                <!-- ANSWERS (5 ตัวเลือก) -->
+                <section class="choices chapter4-choices">
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="1">
+                    
+                        <span>วาดแผนที่ให้เห็นภาพว่า<br>แต่ละทางไปไหนบ้าง</span>
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="2">
+                    
+                        <span>ทำตารางเปรียบเทียบ<br>ให้ตัดสินใจง่ายขึ้น</span>
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="3">
+                    
+                        <span>เสนอให้ลองไปทั้งสองทาง<br>แล้วดูผลลัพธ์</span>
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="4">
+                        
+                        <span>ทำภาพจำลองให้เห็นว่า<br>ปลายทางของแต่ละทางเป็นยังไง</span>
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="5">
+                    
+                        <span>ฟังทุกคนก่อน แล้วหาจุดที่<br>ทุกคนรับได้</span>
+                    </button>
+
+                </section>
+
+                <!-- NEXT BUTTON -->
+                <button class="next-btn" id="chapter4_2Next" type="button">
+                    NEXT →
+                </button>
+
+                <!-- STARS -->
+                <div id="stars"></div>
+                <div id="stars2"></div>
+                <div id="stars3"></div>
+
+                <!-- TRANSITION -->
+                <div class="game-transition" id="chapter4_2Transition"></div>
+
+            </main>
+
+            <script>
+                /* SELECT ANSWER */
+                const chapter4_2Choices = document.querySelectorAll(".chapter4-choice");
+                const chapter4_2Next = document.getElementById("chapter4_2Next");
+                const chapter4_2Page = document.getElementById("chapter4_2Page");
+                const chapter4_2Transition = document.getElementById("chapter4_2Transition");
+
+                let chapter4_2Selected = "";
+                let chapter4_2Moving = false;
+
+                chapter4_2Choices.forEach(choice => {
+                    choice.addEventListener("click", () => {
+                        if (chapter4_2Moving) return;
+
+                        chapter4_2Choices.forEach(item => {
+                            item.classList.remove("selected");
+                        });
+
+                        choice.classList.add("selected");
+                        chapter4_2Selected = choice.dataset.answer;
+
+                        // บันทึกคำตอบบทที่ 4.2 ลง localStorage
+                        localStorage.setItem("chapter4_2_disagree_answer", chapter4_2Selected);
+
+                        chapter4_2Next.classList.add("next-enabled");
+                    });
+                });
+
+                /* NEXT -> ไปต่อที่ บทที่ 5 */
+                chapter4_2Next.addEventListener("click", () => {
+                    if (!chapter4_2Selected || chapter4_2Moving) return;
+
+                    chapter4_2Moving = true;
+
+                    chapter4_2Page.classList.add("game-zoom");
+                    chapter4_2Transition.classList.add("game-flash");
+
+                    setTimeout(() => {
+                        window.location.href = "chapter5.html"; 
+                    }, 900);
+                });
+            </script>
+
+            <script src="click-effect.js"></script>
+
+    </body>
+    </html>

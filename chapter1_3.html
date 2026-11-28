@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGINE CITY - Chapter 1.3</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* บังคับให้ปุ่ม NEXT อยู่ติดมุมขวาล่างเสมอ ไม่โดนดันตกขอบจอ */
+        .chapter13-next {
+            position: fixed !important;
+            bottom: 35px !important;
+            right: 45px !important;
+            z-index: 999 !important;
+            padding: 13px 38px !important;
+            border: 2px solid #d9a5ff !important;
+            border-radius: 50px !important;
+            background: linear-gradient(120deg, #e9baff, #ffffff, #dba5ff) !important;
+            color: #64258c !important;
+            font-size: 20px !important;
+            font-weight: bold !important;
+            box-shadow: 0 0 20px #d99aff !important;
+            cursor: pointer !important;
+            transition: 0.3s ease !important;
+            
+            /* ทำให้ปุ่มจางลงเล็กน้อยถ้ายังไม่กดยืนยันเส้นทาง แต่ยังมองเห็นอยู่ */
+            opacity: 0.45 !important;
+            pointer-events: auto !important;
+        }
+
+        /* เมื่อกดปุ่ม "เลือกเส้นทางนี้" แล้ว ปุ่ม NEXT จะสว่างชัดเจน */
+        .chapter13-next.next-enabled {
+            opacity: 1 !important;
+            box-shadow: 0 0 30px #e8aaff !important;
+        }
+
+        .chapter13-next.next-enabled:hover {
+            transform: scale(1.05) !important;
+        }
+    </style>
+</head>
+
+<body class="chapter13-body">
+
+<main class="chapter13-page" id="chapter13Page">
+
+    <!-- BACKGROUND -->
+    <div class="chapter13-bg"></div>
+    <div class="chapter13-overlay"></div>
+
+    <!-- HEADER -->
+    <header class="chapter13-header">
+        <div class="chapter13-progress">
+            <div class="chapter13-progress-fill"></div>
+        </div>
+        <div class="chapter13-sound">♫ ◉</div>
+    </header>
+
+    <!-- TITLE -->
+    <section class="chapter13-content">
+        <p class="chapter13-label">THE LAST COLOR</p>
+        <h1 class="chapter13-title">ทางแยกห้าสาย</h1>
+        <p class="chapter13-description">
+            ปลายจัตุรัสมีถนนห้าสาย<br>
+            แต่ละสายมีแสงที่สว่างไม่เหมือนกัน<br>
+            เธอจะเดินเข้าหาแสงไฟดวงไหน
+        </p>
+        <p class="chapter13-hint">CLICK ON THE LIGHT</p>
+    </section>
+
+    <!-- LIGHTS -->
+    <section class="chapter13-lights">
+        <button class="chapter13-light" data-path="1" type="button">
+            <span class="chapter13-core"></span>
+            <span class="chapter13-number">01</span>
+        </button>
+
+        <button class="chapter13-light" data-path="2" type="button">
+            <span class="chapter13-core"></span>
+            <span class="chapter13-number">02</span>
+        </button>
+
+        <button class="chapter13-light" data-path="3" type="button">
+            <span class="chapter13-core"></span>
+            <span class="chapter13-number">03</span>
+        </button>
+
+        <button class="chapter13-light" data-path="4" type="button">
+            <span class="chapter13-core"></span>
+            <span class="chapter13-number">04</span>
+        </button>
+
+        <button class="chapter13-light" data-path="5" type="button">
+            <span class="chapter13-core"></span>
+            <span class="chapter13-number">05</span>
+        </button>
+    </section>
+
+    <!-- INFORMATION BELOW LIGHTS -->
+    <section class="chapter13-info" id="chapter13Info">
+        <p class="chapter13-info-label" id="chapter13InfoLabel">YOUR PATH</p>
+        <h2 id="chapter13InfoTitle">เลือกแสงไฟสักดวง</h2>
+        <p id="chapter13InfoText">แสงทั้งห้ากำลังรอให้เธอเดินเข้าไป</p>
+        <button class="chapter13-select" id="chapter13Select" type="button">
+            เลือกเส้นทางนี้
+        </button>
+    </section>
+
+    <!-- NEXT -->
+    <button class="chapter13-next" id="chapter13Next" type="button">
+        NEXT →
+    </button>
+
+    <!-- STARS -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- TRANSITION -->
+    <div class="chapter13-transition" id="chapter13Transition"></div>
+
+</main>
+
+<script>
+    /* ELEMENTS */
+    const lights = document.querySelectorAll(".chapter13-light");
+    const infoTitle = document.getElementById("chapter13InfoTitle");
+    const infoText = document.getElementById("chapter13InfoText");
+    const infoLabel = document.getElementById("chapter13InfoLabel");
+    const infoSection = document.getElementById("chapter13Info");
+    const selectButton = document.getElementById("chapter13Select");
+    const nextButton = document.getElementById("chapter13Next");
+    const chapterPage = document.getElementById("chapter13Page");
+    const transition = document.getElementById("chapter13Transition");
+
+    /* PATH INFORMATION */
+    const pathData = {
+        1: {
+            title: "สายแห่งภาพวาด",
+            text: "สายที่ผนังทั้งสองข้างเต็มไปด้วยภาพวาด"
+        },
+        2: {
+            title: "สายแห่งงานออกแบบ",
+            text: "สายที่เต็มไปด้วยป้าย และงานออกแบบ"
+        },
+        3: {
+            title: "สายแห่งเกม",
+            text: "สายที่มีเสียงเกมกับแสงไฟหลากสี"
+        },
+        4: {
+            title: "สายแห่งภาพยนตร์",
+            text: "สายที่มีเสียงเครื่องฉายหนังกับควันเอฟเฟกต์"
+        },
+        5: {
+            title: "สายแห่งดนตรี",
+            text: "สายที่มีเสียงเพลงและผู้คนมายืนรวมกัน"
+        }
+    };
+
+    /* VARIABLES */
+    let currentPath = "";
+    let selectedPath = "";
+    let isTransitioning = false;
+
+    /* CLICK LIGHT */
+    lights.forEach(light => {
+        light.addEventListener("click", () => {
+            if (isTransitioning) return;
+
+            currentPath = light.dataset.path;
+
+            lights.forEach(item => {
+                item.classList.remove("light-selected");
+            });
+
+            light.classList.add("light-selected");
+
+            infoLabel.textContent = "PATH 0" + currentPath;
+            infoTitle.textContent = pathData[currentPath].title;
+            infoText.textContent = pathData[currentPath].text;
+
+            infoSection.classList.add("info-show");
+            selectButton.classList.remove("select-done");
+            selectButton.textContent = "เลือกเส้นทางนี้";
+
+            infoSection.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        });
+    });
+
+    /* SELECT PATH */
+    selectButton.addEventListener("click", () => {
+        if (!currentPath || isTransitioning) return;
+
+        selectedPath = currentPath;
+
+        localStorage.setItem("chapter1_3_selectedPath", selectedPath);
+        localStorage.setItem("chapter1_3_selectedTitle", pathData[selectedPath].title);
+
+        selectButton.classList.add("select-done");
+        selectButton.textContent = "เลือกเส้นทางแล้ว ✓";
+        nextButton.classList.add("next-enabled");
+    });
+
+    /* NEXT PAGE */
+    nextButton.addEventListener("click", () => {
+        if (isTransitioning) return;
+
+        if (!selectedPath) {
+            alert("กรุณากดเลือกดวงไฟ และกดปุ่ม 'เลือกเส้นทางนี้' ก่อนนะ");
+            return;
+        }
+
+        isTransitioning = true;
+        chapterPage.classList.add("chapter13-zoom");
+        transition.classList.add("transition-active");
+
+        setTimeout(() => {
+            window.location.href = "chapter2_1.html";
+        }, 900);
+    });
+</script>
+
+<script src="click-effect.js"></script>
+
+</body>
+</html>

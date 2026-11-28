@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IMAGINE - Find Your Light</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="journey-body">
+
+    <main class="journey-page">
+
+        <!-- BACKGROUND -->
+        <div class="journey-background"></div>
+
+        <!-- CONTENT -->
+        <section class="journey-content">
+
+            <p class="journey-label">THE LAST COLOR</p>
+
+            <h1>Find Your Light</h1>
+
+            <p class="journey-description">
+                ในโลกที่สีสันกำลังเลือนหายไป<br>
+                มีเพียงแสงดวงเดียวที่สามารถนำทางคุณได้
+            </p>
+
+            <p class="journey-hint" id="goToQuestion">
+                CLICK THE MAIN LIGHT TO GO TO QUESTION
+            </p>
+
+        </section>
+
+        <!-- SCREEN FLASH -->
+        <div class="screen-flash" id="screenFlash"></div>
+
+        <!-- ANIMATED STARS -->
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+
+    </main>
+
+
+    <script>
+
+        const journeyPage = document.querySelector(".journey-page");
+        const goToQuestion = document.getElementById("goToQuestion");
+        const screenFlash = document.getElementById("screenFlash");
+
+        /* CLICK ANYWHERE TO CREATE LIGHTS */
+
+        journeyPage.addEventListener("click", function(event) {
+
+            // ไม่สร้างดวงไฟเมื่อคลิกข้อความ
+            if (event.target.closest("#goToQuestion")) {
+                return;
+            }
+
+            const x = event.clientX;
+            const y = event.clientY;
+
+            // สร้างดวงไฟกระจาย
+            for (let i = 0; i < 12; i++) {
+
+                const light = document.createElement("span");
+
+                light.className = "click-light";
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 20;
+
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+
+                const size = Math.random() * 4 + 2;
+
+                light.style.left = x + "px";
+                light.style.top = y + "px";
+
+                light.style.width = size + "px";
+                light.style.height = size + "px";
+
+                light.style.setProperty("--moveX", moveX + "px");
+                light.style.setProperty("--moveY", moveY + "px");
+
+                journeyPage.appendChild(light);
+
+                // ลบหลังแอนิเมชันจบ
+                setTimeout(function() {
+                    light.remove();
+                }, 1600);
+
+            }
+
+        });
+
+
+        /* CLICK TEXT TO GO TO QUESTION */
+
+        goToQuestion.addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            // ป้องกันการคลิกซ้ำ
+            goToQuestion.style.pointerEvents = "none";
+
+            // เปิดเอฟเฟกต์แสง
+            screenFlash.classList.add("flash-active");
+
+            // เปลี่ยนหน้า
+            setTimeout(function() {
+
+                window.location.href = "question.html";
+
+            }, 1200);
+
+        });
+
+    </script>
+
+</body>
+</html>
+
+<!-- ใส่ไว้ล่างสุดก่อนปิด </body> ในทุกไฟล์ HTML -->
+    <script src="click-effect.js"></script>
+</body>
+</html>

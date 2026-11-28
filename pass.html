@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGINE CITY - Traveler's Pass</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="pass-body">
+
+<main class="pass-page" id="passPage">
+
+    <!-- HEADER -->
+    <header class="pass-header">
+        <div class="pass-progress">
+            <div class="pass-progress-fill"></div>
+        </div>
+
+        <div class="pass-sound">♫ ◉</div>
+    </header>
+
+    <!-- TITLE -->
+    <section class="pass-title-section">
+        <p class="pass-label">THE LAST COLOR</p>
+
+        <h1>บัตรผ่านนักเดินทาง</h1>
+
+        <p class="pass-subtitle">
+            กรอกข้อมูลของคุณเพื่อสร้างตัวตนในเมืองแห่งนี้
+            <br>
+            ไม่มีคำตอบที่ถูกหรือผิด เลือกในแบบที่เป็นคุณ
+        </p>
+    </section>
+
+    <!-- FORM -->
+    <form id="passForm" class="pass-form">
+
+        <!-- LEFT COLUMN -->
+        <div class="pass-column">
+
+            <div class="pass-field">
+                <label for="passName">ชื่อของคุณ</label>
+                <input
+                    type="text"
+                    id="passName"
+                    placeholder="ชื่อ / ชื่อเล่น"
+                    required
+                >
+            </div>
+
+            <div class="pass-field">
+                <label for="passAge">อายุ</label>
+                <input
+                    type="number"
+                    id="passAge"
+                    placeholder="อายุของคุณ"
+                    min="1"
+                    max="120"
+                >
+            </div>
+
+            <div class="pass-field">
+                <label for="passFavorite">สิ่งที่คุณชอบ</label>
+                <select id="passFavorite">
+                    <option value="">เลือกสิ่งที่คุณชอบ</option>
+                    <option>ศิลปะ</option>
+                    <option>ดนตรี</option>
+                    <option>ธรรมชาติ</option>
+                    <option>การอ่าน</option>
+                    <option>การเล่นเกม</option>
+                    <option>การเดินทาง</option>
+                    <option>การอยู่กับคนอื่น</option>
+                    <option>การอยู่คนเดียว</option>
+                    <option>อื่น ๆ</option>
+                </select>
+            </div>
+
+            <div class="pass-field">
+                <label for="passDislike">สิ่งที่คุณไม่ชอบ</label>
+                <select id="passDislike">
+                    <option value="">เลือกสิ่งที่คุณไม่ชอบ</option>
+                    <option>ความวุ่นวาย</option>
+                    <option>ความเงียบ</option>
+                    <option>การถูกเร่งรีบ</option>
+                    <option>การอยู่คนเดียว</option>
+                    <option>การถูกตัดสิน</option>
+                    <option>ความไม่แน่นอน</option>
+                    <option>อื่น ๆ</option>
+                </select>
+            </div>
+
+            <div class="pass-field">
+                <label for="passPlace">สถานที่ที่คุณอยากไป</label>
+                <select id="passPlace">
+                    <option value="">เลือกสถานที่</option>
+                    <option>สวนสาธารณะ</option>
+                    <option>ห้องสมุด</option>
+                    <option>โรงภาพยนตร์</option>
+                    <option>ร้านกาแฟ</option>
+                    <option>ทะเล</option>
+                    <option>สวนสนุก</option>
+                    <option>ห้องศิลปะ</option>
+                    <option>บนดาดฟ้า</option>
+                    <option>ที่ไหนก็ได้</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="pass-column">
+
+            <div class="pass-field">
+                <label for="passOccupation">อาชีพที่คุณสนใจ</label>
+                <select id="passOccupation">
+                    <option value="">เลือกอาชีพ</option>
+                    <option>Graphic Designer</option>
+                    <option>Brand Identity Designer</option>
+                    <option>Art Director</option>
+                    <option>UI Designer</option>
+                    <option>Packaging Designer</option>
+                    <option>Illustrator</option>
+                    <option>Photographer</option>
+                    <option>Animator</option>
+                    <option>Game Designer</option>
+                    <option>Writer</option>
+                    <option>Musician</option>
+                    <option>อื่น ๆ</option>
+                </select>
+            </div>
+
+            <div class="pass-field">
+                <label>สิ่งที่คุณอยากทำในเมืองนี้</label>
+
+                <div class="pass-checkbox-list">
+
+                    <label class="pass-checkbox">
+                        <input type="checkbox" name="activity" value="ตามหาความทรงจำ">
+                        <span>ตามหาความทรงจำ</span>
+                    </label>
+
+                    <label class="pass-checkbox">
+                        <input type="checkbox" name="activity" value="พบเจอผู้คน">
+                        <span>พบเจอผู้คน</span>
+                    </label>
+
+                    <label class="pass-checkbox">
+                        <input type="checkbox" name="activity" value="สร้างสิ่งใหม่">
+                        <span>สร้างสิ่งใหม่</span>
+                    </label>
+
+                    <label class="pass-checkbox">
+                        <input type="checkbox" name="activity" value="สำรวจเมือง">
+                        <span>สำรวจเมือง</span>
+                    </label>
+
+                    <label class="pass-checkbox">
+                        <input type="checkbox" name="activity" value="พักผ่อน">
+                        <span>พักผ่อน</span>
+                    </label>
+
+                    <label class="pass-checkbox">
+                        <input type="checkbox" name="activity" value="ทำสิ่งที่ไม่เคยทำ">
+                        <span>ทำสิ่งที่ไม่เคยทำ</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="pass-field">
+                <label for="passWish">ข้อความถึงตัวคุณเอง</label>
+
+                <textarea
+                    id="passWish"
+                    rows="4"
+                    placeholder="อยากบอกอะไรกับตัวเองในคืนนี้..."
+                ></textarea>
+            </div>
+
+        </div>
+
+        <!-- BUTTON INSIDE FORM -->
+        <button class="pass-submit" id="passSubmit" type="submit">
+            สร้างบัตรผ่าน →
+        </button>
+
+    </form>
+
+    <!-- BACK BUTTON -->
+    <a href="game.html" class="pass-back">
+        ← กลับ
+    </a>
+
+    <!-- STARS -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- TRANSITION -->
+    <div class="pass-transition" id="passTransition"></div>
+
+</main>
+
+<!-- SAVE DATA SCRIPT -->
+<script>
+const passForm = document.getElementById("passForm");
+const passPage = document.getElementById("passPage");
+const passTransition = document.getElementById("passTransition");
+
+let passTransitioning = false;
+
+passForm.addEventListener("submit", function(event) {
+
+    // ป้องกันการรีโหลดหน้า
+    event.preventDefault();
+
+    // ป้องกันการกดซ้ำ
+    if (passTransitioning) return;
+
+    // ตรวจสอบชื่อ
+    const name = document.getElementById("passName").value.trim();
+
+    if (!name) {
+        alert("กรุณากรอกชื่อก่อน");
+        document.getElementById("passName").focus();
+        return;
+    }
+
+    // เก็บกิจกรรมที่เลือก
+    const activities = [];
+
+    document.querySelectorAll('input[name="activity"]:checked')
+        .forEach(function(item) {
+            activities.push(item.value);
+        });
+
+    // รวบรวมข้อมูล
+    const passData = {
+        name: name,
+        age: document.getElementById("passAge").value,
+        favorite: document.getElementById("passFavorite").value,
+        dislike: document.getElementById("passDislike").value,
+        place: document.getElementById("passPlace").value,
+        occupation: document.getElementById("passOccupation").value,
+        activities: activities,
+        wish: document.getElementById("passWish").value
+    };
+
+    // บันทึกข้อมูลลง Local Storage
+    try {
+
+        localStorage.setItem(
+            "imaginePassData",
+            JSON.stringify(passData)
+        );
+
+        // อ่านข้อมูลกลับมาตรวจสอบ
+        const savedData = localStorage.getItem("imaginePassData");
+
+        if (!savedData) {
+            alert("ไม่สามารถบันทึกข้อมูลได้ กรุณาลองอีกครั้ง");
+            return;
+        }
+
+        const checkData = JSON.parse(savedData);
+
+        // ตรวจสอบชื่อที่บันทึก
+        if (checkData.name !== name) {
+            alert("ข้อมูลไม่ตรงกัน กรุณาลองอีกครั้ง");
+            return;
+        }
+
+        console.log("บันทึกข้อมูลสำเร็จ:", checkData);
+
+        // เริ่มเอฟเฟกต์เปลี่ยนหน้า
+        passTransitioning = true;
+
+        passSubmit.disabled = true;
+
+        passPage.classList.add("pass-zoom");
+        passTransition.classList.add("pass-flash");
+
+        // เปลี่ยนไปหน้าบัตรผ่าน
+        setTimeout(function() {
+            window.location.href = "identity.html";
+        }, 1000);
+
+    } catch (error) {
+
+        console.error("เกิดข้อผิดพลาดในการบันทึก:", error);
+
+        passTransitioning = false;
+        passSubmit.disabled = false;
+
+        alert("ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบเบราว์เซอร์");
+
+    }
+
+});
+</script>
+
+<!-- CLICK EFFECT -->
+<script src="click-effect.js"></script>
+
+</body>
+</html>

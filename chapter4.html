@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAGINE CITY - Chapter 4</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="chapter4-body">
+
+<main class="game-page chapter4-page" id="chapter4Page">
+
+    <!-- HEADER (Progress & Sound) -->
+    <header class="question-header" style="margin-bottom: 25px;">
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 80%;"></div>
+        </div>
+        <div class="sound-icons">♫ ◉</div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="chapter4-content">
+        <p style="font-size: 16px; letter-spacing: 3px; color: #e9aaff; margin-bottom: 5px;">
+            THE LAST COLOR
+        </p>
+
+        <h1>บทที่ 4 เพื่อนร่วมทาง</h1>
+
+        <p>
+            ประตูหินเปิดออก และเธอไม่ได้เดินต่อคนเดียวอีกแล้ว<br>
+            <strong style="color: #f3c4ff;">เจอเพื่อนสี่คน :</strong> ที่ลานน้ำพุ เธอเจอนักเดินทางอีกสี่คน แต่ละคนมีของที่ตัวเองยังทำไม่ได้
+        </p>
+
+        <h2>เธอเลือกเป็นคนที่…</h2>
+    </section>
+
+            <!-- ANSWERS (5 ตัวเลือก) -->
+            <section class="choices chapter4-choices">
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="1">
+                            
+                            <span>ช่วยวาดภาพให้ทุกคน<br>เห็นตรงกัน</span>
+
+                        </button>
+
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="2">
+                           
+                            <span>ทำไกด์ให้ทุกอย่าง<br>ดูลงตัวและเป็นระเบียบ</span>
+
+                        </button>
+
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="3">
+                          
+                            <span>คิดวิธีให้ทุกคน<br>ทำงานด้วยกันแล้วสนุก</span>
+
+                        </button>
+
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="4">
+                          
+                            <span>ทำตัวอย่างสั้น ๆ ให้เห็นว่า<br>แผนจะออกมาหน้าตาเป็นยังไง</span>
+
+                        </button>
+                        
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="5">
+                        
+                            <span>เป็นคนกลางที่ทำให้ทุกคน<br>อยากเดินต่อไปด้วยกัน</span>
+
+                        </button>
+
+            </section>
+
+            <!-- NEXT BUTTON -->
+            <button class="next-btn" id="chapter4Next" type="button">
+                NEXT →
+            </button>
+
+            <!-- STARS -->
+            <div id="stars"></div>
+            <div id="stars2"></div>
+            <div id="stars3"></div>
+
+            <!-- TRANSITION -->
+            <div class="game-transition" id="chapter4Transition"></div>
+
+        </main>
+
+        <script>
+                /* SELECT ANSWER */
+                const chapter4Choices = document.querySelectorAll(".chapter4-choice");
+                const chapter4Next = document.getElementById("chapter4Next");
+                const chapter4Page = document.getElementById("chapter4Page");
+                const chapter4Transition = document.getElementById("chapter4Transition");
+
+                let chapter4Selected = "";
+                let chapter4Moving = false;
+
+                chapter4Choices.forEach(choice => {
+                    choice.addEventListener("click", () => {
+                        if (chapter4Moving) return;
+
+                        chapter4Choices.forEach(item => {
+                            item.classList.remove("selected");
+                        });
+
+                        choice.classList.add("selected");
+                        chapter4Selected = choice.dataset.answer;
+
+                        // บันทึกคำตอบ
+                        localStorage.setItem("chapter4_companion_answer", chapter4Selected);
+
+                        chapter4Next.classList.add("next-enabled");
+                    });
+                });
+
+                /* NEXT */
+                chapter4Next.addEventListener("click", () => {
+                    if (!chapter4Selected || chapter4Moving) return;
+
+                    chapter4Moving = true;
+
+                    chapter4Page.classList.add("game-zoom");
+                    chapter4Transition.classList.add("game-flash");
+
+                   setTimeout(() => {
+                    window.location.href = "chapter4_2.html"; 
+                     }, 900);
+                });
+        </script>
+
+                    
+
+        <script src="click-effect.js"></script>
+
+</body>
+</html>

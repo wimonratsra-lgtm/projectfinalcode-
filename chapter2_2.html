@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IMAGINE CITY - Chapter 2.2</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="chapter2-body">
+
+<main class="chapter2-page" id="chapter2Page">
+
+    <!-- BACKGROUND -->
+    <div class="chapter2-bg"></div>
+    <div class="chapter2-overlay"></div>
+
+
+    <!-- HEADER -->
+    <header class="chapter2-header">
+
+        <div class="chapter2-progress">
+            <div class="chapter2-progress-fill"></div>
+        </div>
+
+        <div class="chapter2-sound">♫ ◉</div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <section class="chapter2-content">
+
+        <p class="chapter2-label">THE LAST COLOR</p>
+
+        <h1 class="chapter2-title">
+            ฉาก 2.2 เด็กน้อยร้องไห้
+        </h1>
+
+        <h2 class="chapter2-subtitle">
+            ตัวการ์ตูนที่หายไป
+        </h2>
+
+        <p class="chapter2-description">
+            เด็กคนหนึ่งนั่งร้องไห้อยู่ข้างทาง<br>
+            เธอบอกว่าตัวการ์ตูนที่รักที่สุดหายไปจากเมืองแล้ว<br>
+            เธอช่วยหนูน้อยยังไง
+        </p>
+
+        <h3 class="chapter2-question">
+            เธอจะทำอย่างไร ?
+        </h3>
+
+    </section>
+
+
+    <!-- ANSWERS -->
+    <section class="chapter2-answers">
+
+        <button class="chapter2-card" type="button" data-answer="1">
+
+            <span class="chapter2-card-text">
+                วาดตัวการ์ตูนตัวนั้น<br>
+                ขึ้นมาใหม่ให้
+
+            </span>
+        </button>
+
+
+        <button class="chapter2-card" type="button" data-answer="2">
+           
+
+            <span class="chapter2-card-text">
+                ทำสติกเกอร์ โปสเตอร์ และของที่ระลึก<br>
+                ให้เธอเก็บไว้
+
+            </span>
+        </button>
+
+
+        <button class="chapter2-card" type="button" data-answer="3">
+   
+
+            <span class="chapter2-card-text">
+                สร้างเกมเล็ก ๆ ให้เธอ<br>
+                ได้เล่นกับตัวการ์ตูนตัวนั้น
+
+            </span>
+        </button>
+
+
+        <button class="chapter2-card" type="button" data-answer="4">
+         
+
+            <span class="chapter2-card-text">
+                ทำให้ตัวการ์ตูนมีชีวิตขึ้นมา<br>
+                เดินและพูดกับเธอได้
+
+            </span>
+        </button>
+
+
+        <button class="chapter2-card" type="button" data-answer="5">
+        
+
+            <span class="chapter2-card-text">
+                ชวนเด็ก ๆ คนอื่นมานั่งล้อมวง<br>
+                ฟังเรื่องของตัวการ์ตูนตัวนั้น
+                
+            </span>
+        </button>
+
+    </section>
+
+
+    <!-- NEXT -->
+    <button class="chapter2-next" id="chapter2Next" type="button">
+        NEXT →
+    </button>
+
+
+    <!-- STARS -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+
+    <!-- TRANSITION -->
+    <div class="chapter2-transition" id="chapter2Transition"></div>
+
+</main>
+
+
+<script>
+
+    /* SELECT ANSWER */
+
+    const chapter2Cards = document.querySelectorAll(".chapter2-card");
+    const chapter2Next = document.getElementById("chapter2Next");
+
+    const chapter2Page = document.getElementById("chapter2Page");
+    const chapter2Transition = document.getElementById("chapter2Transition");
+
+    let chapter2Selected = "";
+    let chapter2Moving = false;
+
+
+    chapter2Cards.forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            if (chapter2Moving) return;
+
+            chapter2Cards.forEach(item => {
+                item.classList.remove("card-selected");
+            });
+
+            card.classList.add("card-selected");
+
+            chapter2Selected = card.dataset.answer;
+
+            localStorage.setItem(
+                "chapter2_2_child_answer",
+                chapter2Selected
+            );
+
+            chapter2Next.classList.add("next-enabled");
+
+        });
+
+    });
+
+
+    /* NEXT */
+
+    chapter2Next.addEventListener("click", () => {
+
+        if (!chapter2Selected || chapter2Moving) return;
+
+        chapter2Moving = true;
+
+        chapter2Page.classList.add("chapter2-zoom");
+
+        chapter2Transition.classList.add("transition-active");
+
+        setTimeout(() => {
+
+            window.location.href = "chapter2_3.html";
+
+        }, 900);
+
+    });
+
+
+</script>
+
+<script src="click-effect.js"></script>
+
+</body>
+</html>

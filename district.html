@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Color - District</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* จัดให้การ์ดทั้ง 5 คอลัมน์ยืดความสูงเท่ากัน */
+        .district-page .district-list {
+            align-items: stretch !important;
+        }
+
+        /* ปลดล็อกกรอบการ์ดเดิมให้โปร่งใส ไม่มีขอบ ไม่มีพื้นหลัง */
+        .district-page .district-card {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            overflow: visible !important;
+            padding: 10px 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .district-page .district-card:hover {
+            transform: translateY(-8px) !important;
+        }
+
+        /* พื้นที่วางดวงไฟด้านบน */
+        .district-light-box {
+            height: 140px;
+            width: 100%;
+            flex-shrink: 0; /* ล็อกความสูงส่วนดวงไฟไม่ให้หด */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* ดวงไฟสีขาวเรืองแสง (ขยายขนาดให้ใหญ่ขึ้นเป็น 34px) */
+        .district-orb {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 
+                0 0 15px #ffffff,
+                0 0 32px #ffffff,
+                0 0 55px #e0aaff,
+                0 0 85px rgba(224, 170, 255, 0.85);
+            animation: orbPulse 2.8s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        /* ขยับจังหวะกระพริบของแต่ละดวงให้ไม่พร้อมกัน */
+        .district-card:nth-child(1) .district-orb { animation-delay: 0s; }
+        .district-card:nth-child(2) .district-orb { animation-delay: 0.5s; }
+        .district-card:nth-child(3) .district-orb { animation-delay: 1.0s; }
+        .district-card:nth-child(4) .district-orb { animation-delay: 1.5s; }
+        .district-card:nth-child(5) .district-orb { animation-delay: 2.0s; }
+
+        /* เอฟเฟกต์ตอนชี้เมาส์หรือกดเลือกดวงไฟ */
+        .district-card:hover .district-orb,
+        .district-card.selected .district-orb {
+            transform: scale(1.38);
+            box-shadow: 
+                0 0 22px #ffffff,
+                0 0 45px #ffffff,
+                0 0 75px #f3c4ff,
+                0 0 110px #d68aff;
+        }
+
+        /* ตัวเลข 01 - 05 ใต้ดวงไฟ */
+        .district-num {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: 0.3s;
+        }
+
+        .district-card:hover .district-num,
+        .district-card.selected .district-num {
+            color: #ffffff;
+            text-shadow: 0 0 10px #ffffff;
+        }
+
+        /* กล่องข้อความด้านล่าง บังคับให้สูงเท่ากันทุกใบและจัดข้อความกึ่งกลาง */
+        .district-page .district-info {
+            flex: 1; /* ยืดความสูงให้เต็มพื้นที่ที่เหลือเท่ากันทุกใบ */
+            width: 100%;
+            min-height: 155px;
+            padding: 18px 12px;
+            border-radius: 18px;
+            background: rgba(37, 25, 79, 0.78) !important;
+            border: 1.5px solid rgba(183, 124, 233, 0.55);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .district-card:hover .district-info,
+        .district-card.selected .district-info {
+            border-color: #f3c4ff;
+            background: rgba(48, 32, 102, 0.92) !important;
+            box-shadow: 0 0 22px rgba(214, 138, 255, 0.55);
+        }
+
+        /* แอนิเมชันดวงไฟกระพริบหายใจ */
+        @keyframes orbPulse {
+            0%, 100% {
+                transform: scale(0.92);
+                opacity: 0.88;
+                box-shadow: 
+                    0 0 12px #ffffff,
+                    0 0 25px #ffffff,
+                    0 0 42px #e0aaff;
+            }
+            50% {
+                transform: scale(1.12);
+                opacity: 1;
+                box-shadow: 
+                    0 0 18px #ffffff,
+                    0 0 38px #ffffff,
+                    0 0 65px #e0aaff,
+                    0 0 95px rgba(224, 170, 255, 0.95);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="district-page">
+
+    <!-- HEADER -->
+    <header class="district-header">
+        <div class="chapter-title"></div>
+        <div class="chapter-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- QUESTION -->
+    <section class="district-question">
+        <h2>
+            ดวงไฟพาเธอเดินเข้ามาที่ใกล้ตัวที่สุด
+            <br>
+            เธอจะเลือกไปที่ไหน ?
+        </h2>
+    </section>
+
+    <!-- DISTRICT LIGHTS & INFO -->
+    <section class="district-list">
+
+        <!-- 01 -->
+        <button class="district-card" data-value="art" type="button">
+            <div class="district-light-box">
+                <span class="district-orb"></span>
+            
+            </div>
+            <div class="district-info">
+                <h3>ถนนแห่งจินตนาการ</h3>
+                <p>(Character Designer) <br>
+                    (Concept Artist/Background Artist) <br>
+                    (Webtoon/Comic/Storyboard Artist)</p>
+            </div>
+        </button>
+
+        <!-- 02 -->
+        <button class="district-card" data-value="design" type="button">
+            <div class="district-light-box">
+                <span class="district-orb"></span>
+             
+            </div>
+            <div class="district-info">
+                <h3>ดินแดนแห่งความคิด</h3>
+                <p>(Brand Identity Designer)<br>
+                    (UI Designer) <br>
+                    (Packaging Designer)</p>
+            </div>
+        </button>
+
+        <!-- 03 -->
+        <button class="district-card" data-value="game" type="button">
+            <div class="district-light-box">
+                <span class="district-orb"></span>
+           
+            </div>
+            <div class="district-info">
+                <h3>สนามแห่งการเล่น</h3>
+                <p>(Game Designer / Level Designer) <br>
+                    (Game Artist) <br>
+                    (VR / AR Designer)</p>
+            </div>
+        </button>
+
+        <!-- 04 -->
+        <button class="district-card" data-value="movie" type="button">
+            <div class="district-light-box">
+                <span class="district-orb"></span>
+        
+            </div>
+            <div class="district-info">
+                <h3>กำแพงแห่งเรื่องราว</h3>
+                <p>(3D Animator / Rigging Artist)<br>
+                    (3D Modeler / Texture Artist) <br>
+                    (VFX Artist)</p>
+            </div>
+        </button>
+
+        <!-- 05 -->
+        <button class="district-card" data-value="entertainment" type="button">
+            <div class="district-light-box">
+                <span class="district-orb"></span>
+       
+            </div>
+            <div class="district-info">
+                <h3>เวทีแห่งตัวตน</h3>
+                <p>(Content Creator / Scriptwriter) <br>
+                    (Event / Show Producer) <br>
+                    (Virtual Talent / Streaming Producer)</p>
+            </div>
+        </button>
+
+    </section>
+
+    <!-- ANIMATED STARS -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- BUTTONS -->
+    <footer class="district-footer">
+        <a href="question.html" class="district-back">
+            ← BACK 
+        </a>
+
+        <button class="district-next" id="districtNext" type="button">
+            NEXT →
+        </button>
+    </footer>
+
+</main>
+
+<script>
+    const cards = document.querySelectorAll(".district-card");
+    let selectedDistrict = "";
+
+    cards.forEach(card => {
+        card.addEventListener("click", () => {
+            cards.forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            card.classList.add("selected");
+            selectedDistrict = card.dataset.value;
+        });
+    });
+
+    document.getElementById("districtNext")
+        .addEventListener("click", () => {
+            if (!selectedDistrict) {
+                alert("กรุณาเลือกเส้นทางที่ต้องการก่อนนะ");
+                return;
+            }
+
+            localStorage.setItem(
+                "selectedDistrict",
+                selectedDistrict
+            );
+
+            window.location.href = "result.html";
+        });
+</script>
+
+<script src="click-effect.js"></script>
+</body>
+</html>

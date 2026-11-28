@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+        <html lang="th">
+
+        <head>
+
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>IMAGINE CITY - Chapter 5.2</title>
+            <link rel="stylesheet" href="styles.css">
+
+        </head>
+
+        <body class="chapter4-body">
+
+        <main class="game-page chapter4-page" id="chapter5_2Page">
+
+            <!-- HEADER (Progress & Sound) -->
+            <header class="question-header" style="margin-bottom: 25px;">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+                <div class="sound-icons">♫ ◉</div>
+            </header>
+
+            <!-- CONTENT -->
+            <section class="chapter4-content">
+                <p style="font-size: 16px; letter-spacing: 3px; color: #e9aaff; margin-bottom: 5px;">
+                    THE LAST COLOR
+                </p>
+
+                <h1>ฉาก 5.2 สีกลับมาแล้ว</h1>
+
+                <p>
+                    เมื่อสีค่อย ๆ กลับมาทั่วเมือง ผู้คนหันมามองเธอ
+                </p>
+
+                <h2>เธออยากให้พวกเขาจำเธอว่าเป็นใคร ?</h2>
+
+            </section>
+
+            
+
+            <!-- ANSWERS (5 ตัวเลือก) -->
+                <section class="choices chapter4-choices">
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="1">
+                       
+                        <span>คนที่ให้กำเนิดตัวละคร<br>ที่ทุกคนรัก</span>
+
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="2">
+                      
+                        <span>คนที่ทำให้เมืองนี้ดูดี<br>และมีเอกลักษณ์</span>
+
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="3">
+                       
+                        <span>คนที่สร้างโลกให้ทุกคน<br>ได้เข้ามาเล่น</span>
+
+                    </button>
+
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="4">
+                       
+                        <span>คนที่ทำให้สิ่งที่ดูเป็นไปไม่ได้<br>กลายเป็นจริง</span>
+
+                    </button>
+
+                    <button class="game-choice chapter4-choice" type="button" data-answer="5">
+                      
+                        <span>คนที่ทำให้ทุกคน<br>มารวมกันได้</span>
+
+                    </button>
+
+             </section>
+
+            <!-- NEXT BUTTON -->
+            <button class="next-btn" id="chapter5_2Next" type="button">
+                NEXT →
+            </button>
+
+            <!-- STARS -->
+            <div id="stars"></div>
+            <div id="stars2"></div>
+            <div id="stars3"></div>
+
+            <!-- TRANSITION -->
+            <div class="game-transition" id="chapter5_2Transition"></div>
+
+        </main>
+
+        <script>
+            /* SELECT ANSWER */
+            const chapter5_2Choices = document.querySelectorAll(".chapter4-choice");
+            const chapter5_2Next = document.getElementById("chapter5_2Next");
+            const chapter5_2Page = document.getElementById("chapter5_2Page");
+            const chapter5_2Transition = document.getElementById("chapter5_2Transition");
+
+            let chapter5_2Selected = "";
+            let chapter5_2Moving = false;
+
+            chapter5_2Choices.forEach(choice => {
+                choice.addEventListener("click", () => {
+                    if (chapter5_2Moving) return;
+
+                    chapter5_2Choices.forEach(item => {
+                        item.classList.remove("selected");
+                    });
+
+                    choice.classList.add("selected");
+                    chapter5_2Selected = choice.dataset.answer;
+
+                    // บันทึกคำตอบฉาก 5.2 ลง localStorage
+                    localStorage.setItem("chapter5_2_color_answer", chapter5_2Selected);
+
+                    chapter5_2Next.classList.add("next-enabled");
+                });
+            });
+
+            /* NEXT -> ไปต่อที่หน้าสรุปผลลัพธ์ */
+            chapter5_2Next.addEventListener("click", () => {
+                if (!chapter5_2Selected || chapter5_2Moving) return;
+
+                chapter5_2Moving = true;
+
+                chapter5_2Page.classList.add("game-zoom");
+                chapter5_2Transition.classList.add("game-flash");
+
+                setTimeout(() => {
+                    window.location.href = "pass.html"; 
+                }, 900);
+            });
+        </script>
+
+<script src="click-effect.js"></script>
+
+</body>
+</html>

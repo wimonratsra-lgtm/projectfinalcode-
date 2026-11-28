@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Color - Result</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* พื้นหลัง */
+        body {
+            background-image: url("./backdrop.png") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* จุด 5 จุดมุมขวาบน */
+        .result-header {
+            width: 100%;
+            padding: 35px 50px 0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* หัวข้อคำถามตรงกลางด้านบน */
+        .result-question {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .result-question h2 {
+            color: white;
+            font-size: 27px;
+            line-height: 1.6;
+            font-weight: 500;
+            text-shadow: 0 0 15px rgba(220, 170, 255, 0.6);
+        }
+
+        /* แถวกล่องการ์ด 5 ใบ */
+        .result-list {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ขยายกล่องการ์ดแต่ละใบขึ้นอีกนิด */
+        .result-card-item {
+            width: 245px;
+            min-width: 245px;
+            max-width: 245px;
+            height: 395px;
+            padding: 0;
+            border: 2px solid #b77ce9;
+            border-radius: 22px;
+            background: #23184b;
+            color: white;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .result-card-item:hover,
+        .result-card-item.selected {
+            border-color: #f3c4ff;
+            box-shadow: 0 0 22px #d68aff;
+            transform: translateY(-5px);
+        }
+
+        .result-image {
+            flex: 1;
+            width: 100%;
+            height: 270px;            
+            display: flex;            
+            justify-content: center;
+            align-items: flex-end;    
+            overflow: hidden;         
+            padding-top: 15px;        
+        }
+
+        .result-image img {
+            width: 90%;
+            height: 100%;
+            object-fit: contain;     
+        }
+
+        .result-card-info {
+            background: #23184b;
+            padding: 26px 12px 28px;
+            text-align: center;
+        }
+
+        .result-card-info h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .result-card-info p {
+            font-size: 16px;
+            color: #d6c8f0;
+        }
+
+        /* ปุ่ม BACK และ NEXT มุมล่าง */
+        .result-footer {
+            position: fixed !important;
+            bottom: 40px !important;
+            left: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 50px !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            z-index: 10 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="result-wrapper">
+
+    <!-- HEADER -->
+    <header class="result-header">
+        <div class="chapter-title"></div>
+        <div class="chapter-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- QUESTION -->
+    <section class="result-question">
+        <h2>เธอคือนักเดินทางแบบไหน ?</h2>
+        <h2>มาดูกันว่าเส้นทางของเธอ จะพาไปสู่อนาคตแบบไหน School of Digital Media</h2>
+    </section>
+
+    <!-- RESULT CARDS -->
+    <section class="result-list">
+
+        <!-- 1. การ์ด Art -->
+        <button class="result-card-item" data-value="creator.html">
+            <div class="result-image art-image">
+                <img src="IMG_7017.PNG" alt="นักรังสรรค์ จินตนาการ">
+            </div>
+            <div class="result-card-info">
+                <h3>นักรังสรรค์ จินตนาการ</h3>
+                <p>Digital Creator</p>
+            </div>
+        </button>
+
+        <!-- 2. การ์ด Design -->
+        <button class="result-card-item" data-value="graphic.html">
+            <div class="result-image design-image">
+                <img src="IMG_7015.png" alt="ชื่อหมวดหมู่ Design">
+            </div>
+            <div class="result-card-info">
+                <h3>นักออกแบบกราฟิก</h3>
+                <p>Digital Graphic Design</p>
+            </div>
+        </button>
+
+        <!-- 3. การ์ด Game -->
+        <button class="result-card-item" data-value="gamer.html">
+            <div class="result-image game-image">
+                <img src="IMG_7016.PNG" alt="ย่านเกม">
+            </div>
+            <div class="result-card-info">
+                <h3>นักสนามแห่งการเล่น</h3>
+                <p>Game Design</p>
+            </div>
+        </button>
+
+        <!-- 4. การ์ด Movie -->
+        <button class="result-card-item" data-value="animation.html">
+            <div class="result-image movie-image">
+                <img src="IMG_7014.PNG" alt="ย่านภาพยนตร์">
+            </div>
+            <div class="result-card-info">
+                <h3>นักกำแพงแห่งรื่องราว</h3>
+                <p>Computer Animation</p>
+            </div>
+        </button>
+
+        <!-- 5. การ์ด Entertainment -->
+        <button class="result-card-item" data-value="den.html">
+            <div class="result-image entertainment-image">
+                <img src="character.png" alt="ย่านบันเทิง">
+            </div>
+            <div class="result-card-info">
+                <h3>เวทีแห่งตัวตน</h3>
+                <p>Entertainment</p>
+            </div>
+        </button>
+
+    </section>
+
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- BUTTONS -->
+    <footer class="result-footer">
+        <a href="district.html" class="district-back">
+            ← BACK 
+        </a>
+
+        <button class="district-next" id="resultNext">
+            NEXT →
+        </button>
+    </footer>
+
+</main>
+
+<script>
+    const cards = document.querySelectorAll(".result-card-item");
+
+    cards.forEach(card => {
+        card.addEventListener("click", () => {
+            const targetPage = card.dataset.value;
+            if (targetPage) {
+                localStorage.setItem("selectedResult", targetPage);
+                window.location.href = targetPage;
+            }
+        });
+    });
+
+    // เผื่อกรณีมีคนกดปุ่ม NEXT ด้านล่าง
+    document.getElementById("resultNext").addEventListener("click", () => {
+        alert("กรุณากดเลือกที่ตัวละครที่ต้องการได้เลย");
+    });
+</script>
+
+<script src="click-effect.js"></script>
+</body>
+</html>

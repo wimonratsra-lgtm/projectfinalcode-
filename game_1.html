@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Last Color - Game</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="game-body">
+
+    <main class="game-page" id="gamePage">
+
+        <!-- TITLE -->
+
+        <section class="game-content">
+
+            <p class="game-label">THE LAST COLOR</p>
+
+            <h1>ตื่นขึ้นมาในเมืองไร้สี</h1>
+
+            <p>
+                ทุกอย่างรอบตัวเธอเป็นสีเทา<br>
+                แต่เมืองของเธอยังขยับได้ และยังมีอะไรให้ทำอีกเยอะ
+            </p>
+
+            <h2>สิ่งแรกที่เธอจะทำคือ...</h2>
+
+        </section>
+
+
+        <!-- CHOICES -->
+
+        <div class="choices">
+
+            <button class="game-choice" type="button">
+                หยิบชอล์ก<br>แล้วลงสีบนกำแพง
+            </button>
+
+            <button class="game-choice" type="button">
+                เดินดูป้าย<br>ที่ตัวอักษรซีดแล้วจัดใหม่
+            </button>
+
+            <button class="game-choice" type="button">
+                ถามดวงไฟว่ามี<br>ภารกิจอะไร
+            </button>
+
+            <button class="game-choice" type="button">
+                ลองหยิบของ<br>รอบตัวดู
+            </button>
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+
+        <button class="next-btn" id="gameNext" type="button">
+            NEXT →
+        </button>
+
+
+        <!-- STARS -->
+
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+
+        <!-- ANIMATED STARS -->
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+
+
+        <!-- TRANSITION -->
+
+        <div class="game-transition" id="gameTransition"></div>
+
+    </main>
+
+
+    <script>
+
+        const gamePage = document.getElementById("gamePage");
+        const choices = document.querySelectorAll(".game-choice");
+        const nextButton = document.getElementById("gameNext");
+        const transition = document.getElementById("gameTransition");
+
+        let selectedChoice = "";
+        let isTransitioning = false;
+
+
+        /* SELECT CHOICE */
+
+        choices.forEach(choice => {
+
+            choice.addEventListener("click", () => {
+
+                if (isTransitioning) return;
+
+                choices.forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+                choice.classList.add("selected");
+
+                selectedChoice = choice.innerText.replace(/\n/g, " ");
+
+                localStorage.setItem("selectedGameChoice", selectedChoice);
+
+                goToNextPage();
+
+            });
+
+        });
+
+
+        /* NEXT BUTTON */
+
+        nextButton.addEventListener("click", () => {
+
+            if (isTransitioning) return;
+
+            goToNextPage();
+
+        });
+
+
+        /* TRANSITION */
+
+        function goToNextPage() {
+
+            if (isTransitioning) return;
+
+            isTransitioning = true;
+
+            gamePage.classList.add("game-zoom");
+
+            transition.classList.add("game-flash");
+
+            setTimeout(() => {
+
+                window.location.href = "chapter1_3.html";
+
+            }, 1000);
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+<!-- ใส่ไว้ล่างสุดก่อนปิด </body> ในทุกไฟล์ HTML -->
+    <script src="click-effect.js"></script>
+</body>
+</html>

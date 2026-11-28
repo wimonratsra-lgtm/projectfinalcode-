@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>IMAGINE CITY - Chapter 5.1</title>
+            <link rel="stylesheet" href="styles.css">
+        </head>
+
+        <body class="chapter4-body">
+
+        <main class="game-page chapter4-page" id="chapter5_1Page">
+
+            <!-- HEADER (Progress & Sound) -->
+            <header class="question-header" style="margin-bottom: 25px;">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 92%;"></div>
+                </div>
+                <div class="sound-icons">♫ ◉</div>
+            </header>
+
+            <!-- CONTENT -->
+            <section class="chapter4-content">
+                <p style="font-size: 16px; letter-spacing: 3px; color: #e9aaff; margin-bottom: 5px;">
+                    THE LAST COLOR
+                </p>
+
+                <h1>บทที่ 5 คืนเทศกาล</h1>
+
+                <p>
+                    ฟ้ามืดลงแล้ว ไฟทั่วเมืองเริ่มติด เหลือแค่เวทีใหญ่ที่ยังว่างอยู่<br>
+
+                    <strong style="color: #f3c4ff;">ฉาก 5.1 ขึ้นเวที :</strong> เวทีว่างเปล่ากำลังรอเธออยู่
+                </p>
+
+                <h2>ไฮไลต์ที่เธออยากมอบให้ทั้งเมืองคือ…</h2>
+            </section>
+
+                    <!-- ANSWERS (5 ตัวเลือก) -->
+                    <section class="choices chapter4-choices">
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="1">
+                        
+                            <span>ภาพวาดขนาดยักษ์ที่<br>คนทั้งเมืองเงยหน้ามอง</span>
+                            
+                        </button>
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="2">
+                            
+                            <span>ภาพลักษณ์ใหม่ของเมือง<br>ที่ทำให้ทุกมุมดูมีสไตล์เดียวกัน</span>
+
+                        </button>
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="3">
+
+                            <span>เกมที่คนทั้งเมือง<br>เข้ามาเล่นพร้อมกัน</span>
+
+                        </button>
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="4">
+    
+                            <span>โชว์ภาพเคลื่อนไหวกับเอฟเฟกต์<br>ที่ทำให้ทั้งลานตะลึง</span>
+
+                        </button>
+
+                        <button class="game-choice chapter4-choice" type="button" data-answer="5">
+   
+                            <span>การแสดงสดที่ทุกคน<br>มีส่วนร่วมได้</span>
+
+                        </button>
+
+                    </section>
+
+            <!-- NEXT BUTTON -->
+            <button class="next-btn" id="chapter5_1Next" type="button">
+                NEXT →
+            </button>
+
+            <!-- STARS -->
+            <div id="stars"></div>
+            <div id="stars2"></div>
+            <div id="stars3"></div>
+
+            <!-- TRANSITION -->
+            <div class="game-transition" id="chapter5_1Transition"></div>
+
+        </main>
+
+        <script>
+            /* SELECT ANSWER */
+            const chapter5_1Choices = document.querySelectorAll(".chapter4-choice");
+            const chapter5_1Next = document.getElementById("chapter5_1Next");
+            const chapter5_1Page = document.getElementById("chapter5_1Page");
+            const chapter5_1Transition = document.getElementById("chapter5_1Transition");
+
+            let chapter5_1Selected = "";
+            let chapter5_1Moving = false;
+
+            chapter5_1Choices.forEach(choice => {
+                choice.addEventListener("click", () => {
+                    if (chapter5_1Moving) return;
+
+                    chapter5_1Choices.forEach(item => {
+                        item.classList.remove("selected");
+                    });
+
+                    choice.classList.add("selected");
+                    chapter5_1Selected = choice.dataset.answer;
+
+                    // บันทึกคำตอบฉาก 5.1 ลง localStorage
+                    localStorage.setItem("chapter5_1_stage_answer", chapter5_1Selected);
+
+                    chapter5_1Next.classList.add("next-enabled");
+                });
+            });
+
+            /* NEXT */
+            chapter5_1Next.addEventListener("click", () => {
+                if (!chapter5_1Selected || chapter5_1Moving) return;
+
+                chapter5_1Moving = true;
+
+                chapter5_1Page.classList.add("game-zoom");
+                chapter5_1Transition.classList.add("game-flash");
+
+                setTimeout(() => {
+                    window.location.href = "chapter5_2.html"; 
+                }, 900);
+            });
+        </script>
+
+        <script src="click-effect.js"></script>
+
+        </body>
+</html>

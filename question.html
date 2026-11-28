@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IMAGINE CITY - Question 1</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* ขยายพื้นที่กรอบรูปภาพให้ใหญ่ขึ้น */
+        .answer-image {
+            width: 100%;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        /* ขยายขนาดรูปภาพทั้ง 5 ชิ้นให้ใหญ่เต็มตาขึ้น */
+        .answer-image img {
+            max-width: 150px;
+            max-height: 150px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        /* ปรับระยะห่างด้านบนเพื่อดันเนื้อหาทั้งหมด (หัวข้อ + กล่องตัวเลือก) ลงมาด้านล่าง */
+        .question-page {
+            padding-top: 70px;
+        }
+
+        /* บังคับให้คำว่า THE LAST COLOR ไปอยู่ซ้ายสุดมุมบน */
+        .question-label {
+            position: fixed !important;
+            top: 35px !important;
+            left: 35px !important;
+            margin: 0 !important;
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body class="question-body">
+
+<main class="question-page" id="questionPage">
+
+    <!-- HEADER -->
+    <header class="question-header">
+        <p class="question-label">THE LAST COLOR</p>
+    </header>
+
+    <!-- TITLE -->
+    <section class="question-content">
+
+        <h1 class="question-title">
+            ก่อนออกเดินทาง ดวงไฟจะมอบสิ่งของ 5 อย่างขึ้นมาให้เลือก <br>
+            แต่เธอสามารถเลือกได้เพียง 1 อย่างเท่านั้น 
+        </h1>
+
+        <p class="question-subtitle">
+            เลือกสิ่งของที่คุณอยากใช้ช่วงเวลาสุดท้ายด้วย
+        </p>
+
+    </section>
+
+    <!-- ANSWERS -->
+    <section class="answer-list">
+
+        <button class="answer-card" type="button">
+            <div class="answer-image love">
+                <img src="IMG_7024.PNG" alt="สมุดสเก็ต">
+            </div>
+            <span>สมุดสเก็ต</span>
+        </button>
+
+        <button class="answer-card" type="button">
+            <div class="answer-image friends">
+                <img src="IMG_7026.PNG" alt="ชุดสี">
+            </div>
+            <span>ชุดสี</span>
+        </button>
+
+        <button class="answer-card" type="button">
+            <div class="answer-image pet">
+                <img src="IMG_7027.PNG" alt="ตลับเกม">
+            </div>
+            <span>ตลับเกม</span>
+        </button>
+
+        <button class="answer-card" type="button">
+            <div class="answer-image alone">
+                <img src="IMG_7029.PNG" alt="กล้องฟิล์ม">
+            </div>
+            <span>กล้องฟิล์ม</span>
+        </button>
+
+        <button class="answer-card" type="button">
+            <div class="answer-image city">
+                <img src="IMG_7030.PNG" alt="ไมโครโฟน">
+            </div>
+            <span>ไมโครโฟน</span>
+        </button>
+
+    </section>
+
+    <!-- NEXT BUTTON -->
+    <button class="question-next" id="questionNext" type="button">
+        NEXT →
+    </button>
+
+    <!-- STARS -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- TRANSITION -->
+    <div class="question-transition" id="questionTransition"></div>
+
+</main>
+
+
+<script>
+
+    const cards = document.querySelectorAll(".answer-card");
+    const nextButton = document.getElementById("questionNext");
+    const questionPage = document.getElementById("questionPage");
+    const transition = document.getElementById("questionTransition");
+
+    let selectedAnswer = "";
+    let isTransitioning = false;
+
+    /* SELECT ANSWER */
+
+    cards.forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            if (isTransitioning) return;
+
+            cards.forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            card.classList.add("selected");
+
+            selectedAnswer = card.querySelector("span").textContent;
+
+            localStorage.setItem("selectedAnswer", selectedAnswer);
+
+            /* CLICK ANSWER = GO TO NEXT PAGE */
+
+            goToGame();
+
+        });
+
+    });
+
+
+    /* NEXT BUTTON */
+
+    nextButton.addEventListener("click", () => {
+
+        if (isTransitioning) return;
+
+        goToGame();
+
+    });
+
+
+    /* TRANSITION TO GAME */
+
+    function goToGame() {
+
+        if (isTransitioning) return;
+
+        isTransitioning = true;
+
+        /* ZOOM THE PAGE */
+
+        questionPage.classList.add("question-zoom");
+
+        /* WHITE FLASH */
+
+        transition.classList.add("transition-active");
+
+        /* GO TO GAME */
+
+        setTimeout(() => {
+
+            window.location.href = "game_1.html";
+
+        }, 1000);
+
+    }
+
+</script>
+
+<!-- ใส่ไว้ล่างสุดก่อนปิด </body> ในทุกไฟล์ HTML -->
+<script src="click-effect.js"></script>
+
+</body>
+</html>
